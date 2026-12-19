@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>jibrilashraf</title>
+<style>
+@font-face{font-family:"Maple Mono NF";font-weight:100 800;font-style:normal;font-display:swap;src:url(fonts/MapleMono-VF.woff2) format("woff2")}
+@font-face{font-family:"Maple Mono NF";font-weight:100 800;font-style:italic;font-display:swap;src:url(fonts/MapleMono-Italic-VF.woff2) format("woff2")}
+@font-face{font-family:"Maple Mono NF";font-weight:100 800;font-display:block;src:url(fonts/SymbolsNerdFontMono.woff2) format("woff2");unicode-range:U+E000-F8FF,U+F0000-FFFFD}
+:root{color-scheme:light dark;--bg:light-dark(#e8e6dc,#141413);--ink:light-dark(#141413,#f0eee6);--mute:light-dark(#55534d,#a8a69d);--acc:light-dark(#c6613f,#d97757);--f:"Maple Mono NF",ui-monospace,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--f);font-weight:500;line-height:1.1;margin:0;letter-spacing:-.02em}
+a{color:inherit}
+.band{padding-block:clamp(56px,8vw,112px);padding-left:max(6vw,16px,env(safe-area-inset-left,0px));padding-right:max(6vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+#bg{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;touch-action:pan-y}
+nav{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:flex-end;gap:4px;padding:12px max(6vw,16px);background:color-mix(in srgb,var(--bg) 70%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+nav a.l{text-decoration:none;padding:10px 14px;border-radius:999px;font-size:15px;color:var(--mute)}
+nav a.l:hover,nav a.l:focus-visible{color:var(--ink);background:color-mix(in srgb,var(--ink) 8%,transparent);outline:none}
+.hero{position:relative;z-index:1;min-height:100svh;display:flex;align-items:center;pointer-events:none}
+.hero .in{max-width:min(620px,88vw);pointer-events:none}
+.hero h1{font-size:clamp(52px,8vw,104px);line-height:1}
+.hero .wel{margin:28px 0 0;max-width:34em;color:var(--mute);font-size:clamp(16px,1.4vw,18px)}
+.hero .go{pointer-events:auto;display:flex;gap:10px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font:500 15px var(--f);text-decoration:none;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);background:color-mix(in srgb,var(--bg) 70%,transparent)}
+.btn.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:hover{border-color:var(--ink)}
+.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.hint{margin:22px 0 0;font-size:13.5px;color:var(--mute);opacity:.85}
+.hint span{color:var(--acc)}.hint b{font-weight:600;color:var(--ink)}.hint{line-height:1.9}
+@media(max-width:760px){.hero{align-items:flex-start;padding-top:110px}}
+@media(hover:none){.hint .m{display:none}}@media(hover:hover){.hint .t{display:none}}
+</style>
+<canvas id="bg" aria-hidden="true"></canvas>
+<nav>
+  <a class="l" href="#bio">About</a>
+  <a class="l" href="#projects">Projects</a>
+  <a class="l" href="#blog">Blog</a>
+</nav>
+<header class="hero band" id="top">
+  <div class="in">
+    <h1>Jibril Ashraf</h1>
+    <p class="wel">This is my page to host ideas and collate projects.</p>
+    <div class="go"><a class="btn p" href="#projects">Projects</a><a class="btn" href="#blog">Blog</a></div>
+    <p class="hint"><span>~</span> This background is a superposition of point sources, each emitting a circular travelling wave cos(k·r − ωt + φ). Overlaps yield constructive and destructive interference.<br><span>~</span> There are <b id="nsrc">0</b> sources right now, aligned to the time in seconds.<br><span>
+  </div>
+</header>
+
+<style>
+main{position:relative;z-index:2}
+.sec,.rd,footer{background:color-mix(in srgb,var(--bg) 76%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.hd{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+.hd h2{font-size:clamp(32px,4.5vw,48px)}
+.hd p{margin:0;color:var(--mute);max-width:40ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:10px;padding:24px;border-radius:14px;background:color-mix(in srgb,var(--bg) 60%,transparent);border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);text-decoration:none}
+a.card:hover,a.card:focus-visible{border-color:var(--ink);outline:none}
+.card h3{font-size:22px}
+.card p{margin:0;color:var(--mute)}
+.card .meta{font-size:13.5px;color:var(--acc)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tags span{font-size:13.5px;color:var(--mute)}
+.tags span+span::before{content:"· "}
+.empty{border:1px dashed color-mix(in srgb,var(--ink) 25%,transparent);border-radius:14px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;background:color-mix(in srgb,var(--bg) 45%,transparent)}
+.empty .ic{font-size:40px;color:var(--acc);line-height:1}
+.empty h3{font-size:22px;margin-bottom:6px}
+.empty p{margin:0;color:var(--mute)}
+</style>
+<main>
+<style>
+.about .cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+.about .txt p{margin:0 0 16px;font-size:17px;max-width:46ch}
+.about dl{margin:0;display:grid;gap:0}
+.about dl div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+.about dt{color:var(--acc)}
+.about dd{margin:0}
+@media(max-width:760px){.about .cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+  <section class="sec band about" id="bio">
+    <div class="wrap">
+      <div class="hd"><h2>bio</h2><p></p></div>
+      <div class="cols">
+        <div class="txt">
+          <p>Most of what I work on comes back to a single question: how do you compute accurately, fast and reliably? </p>
+          <p>I build and apply computational solutions to real world problems spanning several domains from cyber risk to insurance</p>
+        </div>
+        <dl>
+          <div><dt>now</dt><dd>Product owner for risk engine at a stealth startup</dd></div>
+          <div><dt>background</dt><dd>BEng Electronic Engineering, King's College London. MSc Scientific & Data Intensive Computing, UCL</dd></div>
+          <div><dt>focus</dt><dd>Efficient and trustworthy computation</dd></div>
+          <div><dt>themes</dt><dd>Inverse problems, uncertainty quantification, signal processing, sciML & HPC, risk modelling</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+  <section class="sec band" id="projects" style="padding-top:0">
+    <div class="wrap">
+      <div class="hd"><h2>projects</h2><p>Portfolio pieces</p></div>
+      <div id="plist"></div>
+    </div>
+  </section>
+  <section class="sec band" id="blog" style="padding-top:0">
+    <div class="wrap">
+      <div class="hd"><h2>blog</h2><p>Ideas and write-ups</p></div>
+      <div id="blist"></div>
+    </div>
+  </section>
+
+<style>
+.rd{display:none}
+body.reading .rd{display:block}
+body.reading .sec{display:none}
+.post{max-width:72ch;margin:0 auto}
+.post .back{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;color:var(--mute)}
+.post h1{font-size:clamp(32px,5vw,52px);margin:16px 0 10px}
+.post .meta{font-size:14px;color:var(--mute);margin:0 0 36px}
+.prose{font-size:16.5px;line-height:1.75}
+.prose h2{font-size:26px;margin:1.6em 0 .5em}.prose h3{font-size:21px;margin:1.4em 0 .4em}
+.prose pre{overflow-x:auto;background:color-mix(in srgb,var(--ink) 7%,var(--bg));padding:18px;border-radius:12px;font:14.5px/1.6 var(--f)}
+.prose code{font-family:var(--f);font-size:.95em;overflow-wrap:anywhere}
+.prose img{max-width:100%;border-radius:10px}
+.prose blockquote{margin:1.2em 0;padding-left:18px;border-left:2px solid var(--acc);color:var(--mute)}
+.prose .katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.prose a{color:var(--acc)}
+</style>
+  <section class="rd band" id="reader">
+    <article class="post">
+      <a class="back" href="#blog"><span>&#xf060;</span> All posts</a>
+      <h1 id="rt"></h1>
+      <p class="meta" id="rm"></p>
+      <div class="prose" id="rb"></div>
+    </article>
+  </section>
+
+  <footer class="band" style="padding-block:28px;font-size:14px;color:var(--mute);border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent)">
+    <div class="wrap">© 2026, Jibril Ashraf </div>
+  </footer>
+</main>
+<i id="probe" style="color:var(--acc);display:none"></i>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cv=$('bg'),ctx=cv.getContext('2d'),off=document.createElement('canvas'),oc=off.getContext('2d');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const parse=s=>(s.match(/[\d.]+/g)||[0,0,0]).slice(0,3).map(Number);
+const mix=(a,b,s)=>[a[0]+(b[0]-a[0])*s,a[1]+(b[1]-a[1])*s,a[2]+(b[2]-a[2])*s];
+let C={},W=0,H=0,G=5,gw=0,gh=0,img=null,t=0;
+
+function colours(){const b=getComputedStyle(document.body);C={bg:parse(b.backgroundColor),ink:parse(b.color),acc:parse(getComputedStyle($('probe')).color)}}
+let G0=0;function size(){W=innerWidth;H=innerHeight;if(!G0){G0=W*H>900000?7:6;G=G0}gw=Math.ceil(W/G);gh=Math.ceil(H/G);off.width=gw;off.height=gh;img=oc.createImageData(gw,gh);cv.width=gw;cv.height=gh}
+
+/* wave sources: one per second past the minute */
+const ptr={x:.7,y:.45,tx:.7,ty:.45,last:-1e9};
+const ripples=[];
+addEventListener('pointermove',e=>{ptr.tx=e.clientX/W;ptr.ty=e.clientY/H;ptr.last=performance.now();if(RM)draw()},{passive:true});
+addEventListener('pointerdown',e=>{if(e.target.closest('a,button'))return;ripples.push({x:e.clientX/W,y:e.clientY/H,t0:t});if(ripples.length>6)ripples.shift();if(RM)draw()},{passive:true});
+const LUT=new Float32Array(2048);for(let i=0;i<2048;i++)LUT[i]=Math.cos(i/2048*2*Math.PI);
+const rnd=(i,s)=>{const x=Math.sin(i*127.1+s*311.7)*43758.5453;return x-Math.floor(x)};
+const SRC=Array.from({length:60},(_,i)=>({px:.06+.88*rnd(i,1),py:.08+.84*rnd(i,2),ax:.03+.07*rnd(i,3),ay:.03+.07*rnd(i,4),fx:.04+.12*rnd(i,5),fy:.04+.12*rnd(i,6),kk:.7+.6*rnd(i,7),ww:1.4+1.6*rnd(i,8),ph:6.283*rnd(i,9),a:0}));
+let sec=-1;const buf=new Float32Array(61*6);
+
+function draw(){
+ const d=img.data,k=.075*G,idle=performance.now()-ptr.last>4000,now=new Date().getSeconds();
+ if(now!==sec){sec=now;$('nsrc').textContent=sec}
+ if(idle){ptr.tx=.7+.12*Math.sin(t*.21);ptr.ty=.5+.18*Math.sin(t*.13+1)}
+ ptr.x+=(ptr.tx-ptr.x)*.08;ptr.y+=(ptr.ty-ptr.y)*.08;
+ let n=0,norm=2.2;
+ const add=(x,y,a,kk,ww,ph)=>{const o=n*6;buf[o]=x;buf[o+1]=y;buf[o+2]=a;buf[o+3]=kk;buf[o+4]=ww;buf[o+5]=ph;n++;norm+=a*a};
+ add(ptr.x*gw,ptr.y*gh,1.5,k,2.4,0);
+ SRC.forEach((s,i)=>{s.a+=((i<sec?1:0)-s.a)*(i<sec?.05:.12);if(s.a>.01)add((s.px+s.ax*Math.sin(t*s.fx+s.ph))*gw,(s.py+s.ay*Math.cos(t*s.fy+s.ph*1.3))*gh,s.a,k*s.kk,s.ww,s.ph)});
+ norm=1.9/Math.sqrt(norm);
+ const rp=ripples.map(r=>({x:r.x*gw,y:r.y*gh,age:t-r.t0})).filter(r=>r.age<6),A=3.2,att=G/240;
+ for(let j=0;j<gh;j++){const sj=Math.sin(j*.09+t*.35);
+  for(let i=0;i<gw;i++){
+   const X=i+A*sj+A*.6*Math.sin((i+j)*.045-t*.22),Y=j+A*Math.cos(i*.08-t*.3);
+   let v=0;
+   for(let q=0;q<n;q++){const o=q*6,dx=X-buf[o],dy=Y-buf[o+1],r=Math.sqrt(dx*dx+dy*dy);v+=buf[o+2]*LUT[((buf[o+3]*r*(1+.004*r)-buf[o+4]*t+buf[o+5])*325.949|0)&2047]/(1+r*att)}
+   v*=norm;
+   for(const r of rp){const d2=Math.hypot(X-r.x,Y-r.y),front=r.age*55/G;if(d2<front)v+=1.2*Math.exp(-r.age*.6)*Math.cos(k*(d2-front))*Math.exp(-(front-d2)*G/260)}
+   const u=Math.tanh(1.6*v),sh=(u+1)/2,cr=Math.max(0,1-Math.abs(v-1.2)/.07),o=(j*gw+i)*4,c=mix(mix(C.bg,C.ink,sh*sh*.18),C.acc,cr*.6);
+   d[o]=c[0];d[o+1]=c[1];d[o+2]=c[2];d[o+3]=255}}
+ oc.putImageData(img,0,0);ctx.drawImage(off,0,0);
+}
+let ema=10,fc=0;
+function loop(){if(!document.hidden){t+=1/60;const a=performance.now();draw();ema=ema*.95+(performance.now()-a)*.05;if(++fc%60===0){if(ema>20&&G<12){G++;size()}else if(ema<8&&G>G0){G--;size()}}}requestAnimationFrame(loop)}
+function restart(){colours();size();draw()}
+addEventListener('resize',()=>{clearTimeout(restart.h);restart.h=setTimeout(restart,120)});
+new MutationObserver(restart).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class','style']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',restart);
+restart();
+if(!RM)requestAnimationFrame(loop);else setInterval(draw,1000);
+
+/* projects and blog: edit projects.json and posts/index.json */
+const empty=(ic,h,p)=>`<div class="empty"><span class="ic" aria-hidden="true">${ic}</span><div><h3>${h}</h3><p>${p}</p></div></div>`;
+const getJSON=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():[]).catch(()=>[]);
+let POSTS=[];
+getJSON('projects.json').then(list=>{const L=Array.isArray(list)?list:[];
+ const inner=p=>`<span class="meta">${p.repo?'&#xe709;':'&#xf023;'} ${esc(p.status||(p.repo?'repo':'private'))}</span><h3>${esc(p.name)}</h3><p>${esc(p.description)}</p><div class="tags">${(p.tags||[]).map(x=>`<span>${esc(x)}</span>`).join('')}</div>`;
+ $('plist').innerHTML=L.length?`<div class="grid">${L.map(p=>/^https?:\/\//.test(p.repo||'')?`<a class="card" href="${esc(p.repo)}">${inner(p)}</a>`:`<div class="card">${inner(p)}</div>`).join('')}</div>`
+ :empty('&#xea62;','Nothing here yet','Repos are on the way.')});
+getJSON('posts/index.json').then(list=>{POSTS=(Array.isArray(list)?list:[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+ $('blist').innerHTML=POSTS.length?`<div class="grid">${POSTS.map(p=>`<a class="card" href="#post-${esc(p.slug)}"><span class="meta">${esc(fmt(p.date))}</span><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p></a>`).join('')}</div>`
+ :empty('&#xf02d;','Nothing here yet','First post coming soon.');route()});
+function fmt(d){if(!d)return'';const[y,m,da]=String(d).split('-').map(Number);const dt=new Date(y,(m||1)-1,da||1);return isNaN(dt)?String(d):dt.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}
+function load(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.append(s)})}
+let libs=null;
+function getLibs(){if(!libs){const l=document.createElement('link');l.rel='stylesheet';l.href='vendor/katex/katex.min.css';document.head.append(l);libs=Promise.all([load('vendor/marked.js'),load('vendor/purify.min.js'),load('vendor/katex/katex.min.js')]).then(()=>load('vendor/katex/auto-render.min.js'))}return libs}
+async function route(){const m=location.hash.match(/^#post-([a-z0-9-]+)$/i);
+ if(!m){document.body.classList.remove('reading');return}
+ const p=POSTS.find(x=>x.slug===m[1]);document.body.classList.add('reading');$('rt').textContent=p?p.title:'Post not found';$('rm').textContent=p?fmt(p.date):'';$('rb').textContent=p?'Loading…':'';
+ $('reader').scrollIntoView();
+ if(!p)return;
+ try{await getLibs();const md=await fetch(`posts/${p.slug}.md`,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()});
+  $('rb').innerHTML=DOMPurify.sanitize(marked.parse(md));renderMathInElement($('rb'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false})}
+ catch(e){$('rb').textContent='This post could not be loaded.'}}
+addEventListener('hashchange',route);
+}
+</script>
+</body>
+</html>

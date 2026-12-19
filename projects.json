@@ -1,0 +1,40 @@
+[
+  {
+    "name": "boxgsp",
+    "description": "This is my master's thesis, in collaboration with an industry partner at UCL. This project detect punches from boxing footage by treating fighter's YOLO keypoints as a graph and using graph signal processing to minimise dependence on machine learning.",
+    "repo": "https://github.com/jashraf215/boxgsp",
+    "status": "MSc thesis, 2026",
+    "tags": [
+      "graph signal processing",
+      "computer vision"
+    ]
+  },
+  {
+    "name": "jib",
+    "description": "jacobians, iterations and bounds",
+    "repo": "https://github.com/jashraf215/jib",
+    "status": "in progress",
+    "tags": [
+      "numpy",
+      "linear operators"
+    ]
+  },
+  {
+    "name": "risk-engine",
+    "description": "Proprietary",
+    "repo": "https://github.com/jashraf215/risk-engine",
+    "status": "in progress"
+  },
+  {
+    "name": "sv-pricing-hedging",
+    "description": "Pricing and hedging options with stochastic volatility.",
+    "repo": "https://github.com/jashraf215/sv-pricing-hedging",
+    "status": "in progress",
+    "tags": [
+      "stochastic volatility",
+      "options",
+      "hedging"
+    ]
+  }
+
+]
