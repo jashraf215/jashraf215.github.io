@@ -20,6 +20,7 @@ a{color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
+<script src="contours.js"></script>
 <body>
 
 <style>
@@ -52,7 +53,7 @@ nav a.l:hover,nav a.l:focus-visible{color:var(--ink);background:color-mix(in srg
     <h1>Jibril Ashraf</h1>
     <p class="wel">This is my page to host ideas and collate projects.</p>
     <div class="go"><a class="btn p" href="#projects">Projects</a><a class="btn" href="#blog">Blog</a></div>
-    <p class="hint"><span>~</span> This background is a superposition of point sources, each emitting a circular travelling wave cos(k·r − ωt + φ). Overlaps yield constructive and destructive interference.<br><span>~</span> There are <b id="nsrc">0</b> sources right now, aligned to the time in seconds.<br><span>
+    
   </div>
 </header>
 
@@ -152,55 +153,7 @@ body.reading .sec{display:none}
 {
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const cv=$('bg'),ctx=cv.getContext('2d'),off=document.createElement('canvas'),oc=off.getContext('2d');
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const parse=s=>(s.match(/[\d.]+/g)||[0,0,0]).slice(0,3).map(Number);
-const mix=(a,b,s)=>[a[0]+(b[0]-a[0])*s,a[1]+(b[1]-a[1])*s,a[2]+(b[2]-a[2])*s];
-let C={},W=0,H=0,G=5,gw=0,gh=0,img=null,t=0;
 
-function colours(){const b=getComputedStyle(document.body);C={bg:parse(b.backgroundColor),ink:parse(b.color),acc:parse(getComputedStyle($('probe')).color)}}
-let G0=0;function size(){W=innerWidth;H=innerHeight;if(!G0){G0=W*H>900000?7:6;G=G0}gw=Math.ceil(W/G);gh=Math.ceil(H/G);off.width=gw;off.height=gh;img=oc.createImageData(gw,gh);cv.width=gw;cv.height=gh}
-
-/* wave sources: one per second past the minute */
-const ptr={x:.7,y:.45,tx:.7,ty:.45,last:-1e9};
-const ripples=[];
-addEventListener('pointermove',e=>{ptr.tx=e.clientX/W;ptr.ty=e.clientY/H;ptr.last=performance.now();if(RM)draw()},{passive:true});
-addEventListener('pointerdown',e=>{if(e.target.closest('a,button'))return;ripples.push({x:e.clientX/W,y:e.clientY/H,t0:t});if(ripples.length>6)ripples.shift();if(RM)draw()},{passive:true});
-const LUT=new Float32Array(2048);for(let i=0;i<2048;i++)LUT[i]=Math.cos(i/2048*2*Math.PI);
-const rnd=(i,s)=>{const x=Math.sin(i*127.1+s*311.7)*43758.5453;return x-Math.floor(x)};
-const SRC=Array.from({length:60},(_,i)=>({px:.06+.88*rnd(i,1),py:.08+.84*rnd(i,2),ax:.03+.07*rnd(i,3),ay:.03+.07*rnd(i,4),fx:.04+.12*rnd(i,5),fy:.04+.12*rnd(i,6),kk:.7+.6*rnd(i,7),ww:1.4+1.6*rnd(i,8),ph:6.283*rnd(i,9),a:0}));
-let sec=-1;const buf=new Float32Array(61*6);
-
-function draw(){
- const d=img.data,k=.075*G,idle=performance.now()-ptr.last>4000,now=new Date().getSeconds();
- if(now!==sec){sec=now;$('nsrc').textContent=sec}
- if(idle){ptr.tx=.7+.12*Math.sin(t*.21);ptr.ty=.5+.18*Math.sin(t*.13+1)}
- ptr.x+=(ptr.tx-ptr.x)*.08;ptr.y+=(ptr.ty-ptr.y)*.08;
- let n=0,norm=2.2;
- const add=(x,y,a,kk,ww,ph)=>{const o=n*6;buf[o]=x;buf[o+1]=y;buf[o+2]=a;buf[o+3]=kk;buf[o+4]=ww;buf[o+5]=ph;n++;norm+=a*a};
- add(ptr.x*gw,ptr.y*gh,1.5,k,2.4,0);
- SRC.forEach((s,i)=>{s.a+=((i<sec?1:0)-s.a)*(i<sec?.05:.12);if(s.a>.01)add((s.px+s.ax*Math.sin(t*s.fx+s.ph))*gw,(s.py+s.ay*Math.cos(t*s.fy+s.ph*1.3))*gh,s.a,k*s.kk,s.ww,s.ph)});
- norm=1.9/Math.sqrt(norm);
- const rp=ripples.map(r=>({x:r.x*gw,y:r.y*gh,age:t-r.t0})).filter(r=>r.age<6),A=3.2,att=G/240;
- for(let j=0;j<gh;j++){const sj=Math.sin(j*.09+t*.35);
-  for(let i=0;i<gw;i++){
-   const X=i+A*sj+A*.6*Math.sin((i+j)*.045-t*.22),Y=j+A*Math.cos(i*.08-t*.3);
-   let v=0;
-   for(let q=0;q<n;q++){const o=q*6,dx=X-buf[o],dy=Y-buf[o+1],r=Math.sqrt(dx*dx+dy*dy);v+=buf[o+2]*LUT[((buf[o+3]*r*(1+.004*r)-buf[o+4]*t+buf[o+5])*325.949|0)&2047]/(1+r*att)}
-   v*=norm;
-   for(const r of rp){const d2=Math.hypot(X-r.x,Y-r.y),front=r.age*55/G;if(d2<front)v+=1.2*Math.exp(-r.age*.6)*Math.cos(k*(d2-front))*Math.exp(-(front-d2)*G/260)}
-   const u=Math.tanh(1.6*v),sh=(u+1)/2,cr=Math.max(0,1-Math.abs(v-1.2)/.07),o=(j*gw+i)*4,c=mix(mix(C.bg,C.ink,sh*sh*.18),C.acc,cr*.6);
-   d[o]=c[0];d[o+1]=c[1];d[o+2]=c[2];d[o+3]=255}}
- oc.putImageData(img,0,0);ctx.drawImage(off,0,0);
-}
-let ema=10,fc=0;
-function loop(){if(!document.hidden){t+=1/60;const a=performance.now();draw();ema=ema*.95+(performance.now()-a)*.05;if(++fc%60===0){if(ema>20&&G<12){G++;size()}else if(ema<8&&G>G0){G--;size()}}}requestAnimationFrame(loop)}
-function restart(){colours();size();draw()}
-addEventListener('resize',()=>{clearTimeout(restart.h);restart.h=setTimeout(restart,120)});
-new MutationObserver(restart).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class','style']});
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change',restart);
-restart();
-if(!RM)requestAnimationFrame(loop);else setInterval(draw,1000);
 
 /* projects and blog: edit projects.json and posts/index.json */
 const empty=(ic,h,p)=>`<div class="empty"><span class="ic" aria-hidden="true">${ic}</span><div><h3>${h}</h3><p>${p}</p></div></div>`;
